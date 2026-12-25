@@ -49,14 +49,38 @@ def bar_chart(data):
 
     fig.savefig("charts/by_continent.png", dpi=160, bbox_inches="tight")
 
+# Гистограмма
 
+def histogram(data):
+    population = []
+
+    for row in data:
+        population.append(row["pop"])
+
+    fig, ax = plt.subplots()
+
+    ax.hist(population, bins=10, edgecolor="black")
+
+    ax.set_title("Распределение численности населения")
+    ax.set_xlabel("Население, чел.")
+    ax.set_ylabel("Количество записей")
+
+    fig.savefig("charts/histogram.png", dpi=160, bbox_inches="tight")
 
 
 data = load_data()
 line_chart(data)
 plt.show()
 
+
 data = load_data()
 line_chart(data)
 bar_chart(data)
+plt.show()
+
+
+data = load_data()
+line_chart(data)
+bar_chart(data)
+histogram(data)
 plt.show()
