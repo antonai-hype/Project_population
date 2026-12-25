@@ -14,7 +14,24 @@ def average_population(data):
     return total / len(data)
 
 
+
 data = load_data()
+#Максимальное население за все врвемя (у нас 2007 год)
+def max_population(data):
+    max_pop = 0
+    country = ""
+
+    for row in data:
+        if row["year"] == 2007:
+            if row["pop"] > max_pop:
+                max_pop = row["pop"]
+                country = row["country"]
+
+    return country, max_pop
+
+
+
 
 print("Количество строк:", count_rows(data))
 print("Среднее население:", average_population(data))
+print("Страна с максимальным населением:", max_population(data))
