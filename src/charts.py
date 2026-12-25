@@ -24,13 +24,39 @@ def line_chart(data):
     fig.savefig("charts/by_year.png", dpi=160, bbox_inches="tight")
 
 
+#Столбчатый гарфик
 
+def bar_chart(data):
+    continents = {}
+
+    for row in data:
+        if row["year"] == 2007:
+            continent = row["continent"]
+
+            if continent not in continents:
+                continents[continent] = 0
+
+            continents[continent] += row["pop"]
+
+    fig, ax = plt.subplots()
+
+    ax.bar(list(continents.keys()), list(continents.values()))
+
+    ax.set_title("Население выбранных стран по континентам в 2007 году")
+    ax.set_xlabel("Континент")
+    ax.set_ylabel("Население, чел.")
+    ax.set_ylim(bottom=0)
+
+    fig.savefig("charts/by_continent.png", dpi=160, bbox_inches="tight")
 
 
 
 
 data = load_data()
-
 line_chart(data)
+plt.show()
 
+data = load_data()
+line_chart(data)
+bar_chart(data)
 plt.show()
