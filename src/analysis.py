@@ -29,9 +29,24 @@ def max_population(data):
 
     return country, max_pop
 
+#Население по годам
+def population_by_year(data):
+    years = {}
+
+    for row in data:
+        year = row["year"]
+
+        if year not in years:
+            years[year] = 0
+
+        years[year] += row["pop"]
+
+    return years
+
 
 
 
 print("Количество строк:", count_rows(data))
 print("Среднее население:", average_population(data))
 print("Страна с максимальным населением:", max_population(data))
+print("Население по годам:", population_by_year(data))
