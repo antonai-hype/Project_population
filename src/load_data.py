@@ -8,11 +8,11 @@ def load_data():
         reader = csv.DictReader(file)
 
         for row in reader:
+            row["year"] = int(row["year"])
+            row["pop"] = int(row["pop"])
+            row["lifeExp"] = float(row["lifeExp"])
+            row["gdpPercap"] = float(row["gdpPercap"])
+
             data.append(row)
 
     return data
-
-
-data = load_data()
-print(data[0])
-print(len(data))
