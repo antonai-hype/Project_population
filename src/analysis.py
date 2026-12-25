@@ -43,10 +43,45 @@ def population_by_year(data):
 
     return years
 
+#Сравнение Китая и Индии
+
+def compare_countries(data):
+    china = 0
+    india = 0
+
+    for row in data:
+        if row["year"] == 2007:
+            if row["country"] == "China":
+                china = row["pop"]
+            elif row["country"] == "India":
+                india = row["pop"]
+
+    return china, india
+
+
+# Общие ВВП страны
+def average_gdp(data):
+    total = 0
+
+    for row in data:
+        gdp = row["pop"] * row["gdpPercap"]
+        total += gdp
+
+    return total / len(data)
 
 
 
 print("Количество строк:", count_rows(data))
+
 print("Среднее население:", average_population(data))
+
 print("Страна с максимальным населением:", max_population(data))
+
 print("Население по годам:", population_by_year(data))
+
+china, india = compare_countries(data)
+print("Население Китая:", china)
+print("Население Индии:", india)
+print("Разница:", china - india)
+
+print("Средний ВВП:", average_gdp(data))
