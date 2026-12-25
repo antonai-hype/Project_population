@@ -15,7 +15,7 @@ def average_population(data):
 
 
 
-data = load_data()
+
 #Максимальное население за все врвемя (у нас 2007 год)
 def max_population(data):
     max_pop = 0
@@ -70,18 +70,26 @@ def average_gdp(data):
     return total / len(data)
 
 
+data = load_data()
+
+country, max_pop = max_population(data)
+china, india = compare_countries(data)
 
 print("Количество строк:", count_rows(data))
-
 print("Среднее население:", average_population(data))
-
-print("Страна с максимальным населением:", max_population(data))
-
+print("Страна с максимальным населением:", country, max_pop)
 print("Население по годам:", population_by_year(data))
-
-china, india = compare_countries(data)
 print("Население Китая:", china)
 print("Население Индии:", india)
 print("Разница:", china - india)
-
 print("Средний ВВП:", average_gdp(data))
+
+with open("results/answers.txt", "w", encoding="utf-8") as file:
+    print("Количество строк:", count_rows(data), file=file)
+    print("Среднее население:", average_population(data), file=file)
+    print("Страна с максимальным населением:", country, max_pop, file=file)
+    print("Население по годам:", population_by_year(data), file=file)
+    print("Население Китая:", china, file=file)
+    print("Население Индии:", india, file=file)
+    print("Разница:", china - india, file=file)
+    print("Средний ВВП:", average_gdp(data), file=file)
