@@ -67,20 +67,31 @@ def histogram(data):
 
     fig.savefig("charts/histogram.png", dpi=160, bbox_inches="tight")
 
+#Точечный график
 
-data = load_data()
-line_chart(data)
-plt.show()
+def scatter_chart(data):
+    gdp = []
+    life = []
 
+    for row in data:
+        gdp.append(row["gdpPercap"])
+        life.append(row["lifeExp"])
 
-data = load_data()
-line_chart(data)
-bar_chart(data)
-plt.show()
+    fig, ax = plt.subplots()
+
+    ax.scatter(gdp, life)
+
+    ax.set_title("ВВП на душу населения и продолжительность жизни")
+    ax.set_xlabel("ВВП на душу населения, долл.")
+    ax.set_ylabel("Продолжительность жизни, лет")
+
+    fig.savefig("charts/scatter.png", dpi=160, bbox_inches="tight")
+
 
 
 data = load_data()
 line_chart(data)
 bar_chart(data)
 histogram(data)
+scatter_chart(data)
 plt.show()
